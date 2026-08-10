@@ -10,10 +10,11 @@ const state = {
   }
 }
 
-const setActive = ({target:in_view_slide}) => {
+const setActive = in_view_slide => {
   state.slyds.active = in_view_slide
   state.slyds.active.setAttribute('slyd-active', true)
   in_view_slide.setAttribute('tabIndex', -1)
+  in_view_slide.focus()
   setSrcs(in_view_slide)
   playVideo(in_view_slide)
 }
